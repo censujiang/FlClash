@@ -2345,6 +2345,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ignoreBatteryOptimization => '電池の最適化を無視';
 
   @override
+  String get onDemandKeepAlive => 'オンデマンド監視を維持';
+
+  @override
+  String get onDemandKeepAliveDesc => 'VPN の一時停止中も含め、オンデマンド監視中はフォアグラウンドサービスの通知を維持します。Android の設定で通知を許可してください。';
+
+  @override
+  String get onDemandMonitoring => 'ネットワークの変化を監視中';
+
+  @override
   String get locationPermission => '位置情報の権限';
 
   @override

@@ -2325,6 +2325,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ignoreBatteryOptimization => '忽略电池优化';
 
   @override
+  String get onDemandKeepAlive => '按需运行保活';
+
+  @override
+  String get onDemandKeepAliveDesc => '按需运行期间保留前台服务通知，包括 VPN 挂起时。请在 Android 设置中允许通知。';
+
+  @override
+  String get onDemandMonitoring => '正在监听网络变化';
+
+  @override
   String get locationPermission => '位置权限';
 
   @override

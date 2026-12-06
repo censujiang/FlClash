@@ -2463,6 +2463,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ignoreBatteryOptimization => 'Игнорировать оптимизацию батареи';
 
   @override
+  String get onDemandKeepAlive => 'Поддерживать мониторинг по требованию';
+
+  @override
+  String get onDemandKeepAliveDesc => 'Сохраняет уведомление службы переднего плана во время мониторинга, даже при приостановленном VPN. Разрешите уведомления в настройках Android.';
+
+  @override
+  String get onDemandMonitoring => 'Отслеживание изменений сети';
+
+  @override
   String get locationPermission => 'Разрешение на геолокацию';
 
   @override

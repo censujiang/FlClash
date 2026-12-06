@@ -2491,6 +2491,15 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ignorer l’optimisation de la batterie';
 
   @override
+  String get onDemandKeepAlive => 'Maintenir la surveillance à la demande';
+
+  @override
+  String get onDemandKeepAliveDesc => 'Conserve une notification de service au premier plan pendant la surveillance, même lorsque le VPN est suspendu. Autorisez les notifications dans les paramètres Android.';
+
+  @override
+  String get onDemandMonitoring => 'Surveillance des changements réseau';
+
+  @override
   String get locationPermission => 'Autorisation de localisation';
 
   @override

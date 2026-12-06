@@ -4,6 +4,7 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/common/system_dns.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
+import 'package:fl_clash/plugins/service.dart';
 import 'package:fl_clash/providers/mitm.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
@@ -12,6 +13,15 @@ import 'package:fl_clash/widgets/icon.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+// Keep the monitor alive for the whole logical run, not only after suspension:
+// Android may forbid starting a new foreground service from the background.
+final _onDemandKeepAliveActiveProvider = Provider<bool>((ref) {
+  return ref.watch(appSettingProvider.select((state) => state.onDemandKeepAlive)) &&
+      ref.watch(excludeSSIDsProvider).isNotEmpty &&
+      ref.watch(isStartProvider) &&
+      !ref.watch(safeModeProvider);
+});
 
 class AppStateManager extends ConsumerStatefulWidget {
   final Widget child;
@@ -62,6 +72,13 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
         ref.read(setupActionProvider.notifier).syncSuspend();
       }
     });
+    if (system.isAndroid) {
+      ref.listenManual(
+        _onDemandKeepAliveActiveProvider,
+        (_, next) => unawaited(_syncOnDemandKeepAlive(next)),
+        fireImmediately: true,
+      );
+    }
     if (system.isMacOS && !safeModeBuild) {
       unawaited(restoreLegacySystemDns());
     }
@@ -71,6 +88,19 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  Future<void> _syncOnDemandKeepAlive(bool active) async {
+    try {
+      await service?.setOnDemandKeepAlive(
+        active ? currentAppLocalizations.onDemandMonitoring : null,
+      );
+    } catch (error) {
+      commonPrint.log(
+        'Unable to update on-demand foreground service: $error',
+        logLevel: LogLevel.warning,
+      );
+    }
   }
 
   void _updateVisible(AppLifecycleState? state) {
@@ -86,6 +116,12 @@ class _AppStateManagerState extends ConsumerState<AppStateManager>
   Future<void> didChangeAppLifecycleState(AppLifecycleState state) async {
     _updateVisible(state);
     if (state == AppLifecycleState.resumed) {
+      if (system.isAndroid) {
+        // Retry a start that was disallowed while the app was in the background.
+        unawaited(
+          _syncOnDemandKeepAlive(ref.read(_onDemandKeepAliveActiveProvider)),
+        );
+      }
       unawaited(ref.read(locationPermissionsProvider.notifier).refresh());
       // A certificate removed meanwhile stops decryption before the next start.
       if (rsFeature && ref.read(patchClashConfigProvider).mitm.enable) {

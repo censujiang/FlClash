@@ -1,5 +1,6 @@
 package com.follow.clash.plugins
 
+import com.follow.clash.OnDemandKeepAliveService
 import com.follow.clash.ServiceController
 import com.follow.clash.ServiceState
 import com.follow.clash.StartFailure
@@ -49,6 +50,7 @@ class ServicePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     }
 
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
+        OnDemandKeepAliveService.update(null)
         channel.setMethodCallHandler(null)
         coreChannel.setMethodCallHandler(null)
         scope.cancel()
@@ -61,6 +63,11 @@ class ServicePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
             "shutdown" -> shutdown(result)
             "getRunTime" -> getRunTime(result)
             "syncState" -> syncState(call, result)
+            "setOnDemandKeepAlive" -> {
+                OnDemandKeepAliveService.update(call.arguments as? String)
+                    .onSuccess { result.success(null) }
+                    .onFailure { result.error("KEEP_ALIVE_ERROR", it.message, null) }
+            }
             "start" -> start(call, result)
             "stop" -> stop(call, result)
             else -> result.notImplemented()
@@ -82,6 +89,7 @@ class ServicePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     }
 
     private fun shutdown(result: MethodChannel.Result) {
+        OnDemandKeepAliveService.update(null)
         ServiceController.setEventListener(null)
         result.success(true)
     }

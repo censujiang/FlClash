@@ -4506,6 +4506,24 @@ abstract class AppLocalizations {
   /// **'Ignore battery optimization'**
   String get ignoreBatteryOptimization;
 
+  /// No description provided for @onDemandKeepAlive.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep on-demand monitoring active'**
+  String get onDemandKeepAlive;
+
+  /// No description provided for @onDemandKeepAliveDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a foreground notification while on-demand monitoring is active, including when the VPN is suspended. Allow notifications in Android settings.'**
+  String get onDemandKeepAliveDesc;
+
+  /// No description provided for @onDemandMonitoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Monitoring network changes'**
+  String get onDemandMonitoring;
+
   /// No description provided for @locationPermission.
   ///
   /// In en, this message translates to:

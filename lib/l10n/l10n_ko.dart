@@ -2390,6 +2390,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ignoreBatteryOptimization => '배터리 최적화 무시';
 
   @override
+  String get onDemandKeepAlive => '온디맨드 모니터링 유지';
+
+  @override
+  String get onDemandKeepAliveDesc => 'VPN이 일시 중지된 동안에도 온디맨드 모니터링 중에는 포그라운드 서비스 알림을 유지합니다. Android 설정에서 알림을 허용하세요.';
+
+  @override
+  String get onDemandMonitoring => '네트워크 변경 감시 중';
+
+  @override
   String get locationPermission => '위치 권한';
 
   @override
