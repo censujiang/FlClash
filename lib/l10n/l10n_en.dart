@@ -2457,6 +2457,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ignoreBatteryOptimization => 'Ignore battery optimization';
 
   @override
+  String get onDemandKeepAlive => 'Keep on-demand monitoring active';
+
+  @override
+  String get onDemandKeepAliveDesc => 'Keep a foreground notification while on-demand monitoring is active, including when the VPN is suspended. Allow notifications in Android settings.';
+
+  @override
+  String get onDemandMonitoring => 'Monitoring network changes';
+
+  @override
   String get locationPermission => 'Location permission';
 
   @override

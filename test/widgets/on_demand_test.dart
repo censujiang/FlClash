@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fl_clash/common/constant.dart';
 import 'package:fl_clash/l10n/l10n.dart';
+import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/plugins/wifi_ssid.dart';
 import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/providers/config.dart';
@@ -280,6 +281,28 @@ void main() {
 
     expect(find.text('Ignore battery optimization'), findsOneWidget);
     expect(find.text('Location permission'), findsOneWidget);
+  });
+
+  test('on-demand keep-alive is opt-in and survives config serialization', () {
+    const settings = AppSettingProps();
+    expect(settings.onDemandKeepAlive, isFalse);
+    final enabled = settings.copyWith(onDemandKeepAlive: true);
+    expect(AppSettingProps.fromJson(enabled.toJson()).onDemandKeepAlive, isTrue);
+    final oldJson = enabled.toJson()..remove('onDemandKeepAlive');
+    expect(AppSettingProps.fromJson(oldJson).onDemandKeepAlive, isFalse);
+  });
+
+  testWidgets('Android can enable foreground monitoring', (tester) async {
+    await pumpView(tester, isAndroid: true);
+    expect(container.read(appSettingProvider).onDemandKeepAlive, isFalse);
+    await tester.tap(find.text('Keep on-demand monitoring active'));
+    await tester.pumpAndSettle();
+    expect(container.read(appSettingProvider).onDemandKeepAlive, isTrue);
+  });
+
+  testWidgets('foreground monitoring is not offered on desktop', (tester) async {
+    await pumpView(tester, isMacOS: true);
+    expect(find.text('Keep on-demand monitoring active'), findsNothing);
   });
 
   testWidgets('authorizing the battery item asks and shows the answer', (

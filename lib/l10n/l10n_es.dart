@@ -2491,6 +2491,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ignoreBatteryOptimization => 'Ignorar optimización de batería';
 
   @override
+  String get onDemandKeepAlive => 'Mantener activa la supervisión bajo demanda';
+
+  @override
+  String get onDemandKeepAliveDesc => 'Mantiene una notificación de servicio en primer plano durante la supervisión, incluso con la VPN suspendida. Permite las notificaciones en los ajustes de Android.';
+
+  @override
+  String get onDemandMonitoring => 'Supervisando cambios de red';
+
+  @override
   String get locationPermission => 'Permiso de ubicación';
 
   @override

@@ -149,6 +149,13 @@ class Service {
         '';
   }
 
+  Future<void> setOnDemandKeepAlive(String? notificationText) async {
+    await methodChannel.invokeMethod<void>(
+      'setOnDemandKeepAlive',
+      notificationText,
+    );
+  }
+
   Future<bool> shutdown() async {
     return await methodChannel.invokeMethod<bool>('shutdown') ?? true;
   }

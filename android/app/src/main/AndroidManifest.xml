@@ -98,6 +98,15 @@
         </activity>
 
         <service
+            android:name=".OnDemandKeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="user_enabled_on_demand_network_monitoring" />
+        </service>
+
+        <service
             android:name=".TileService"
             android:exported="true"
             android:icon="@drawable/ic"

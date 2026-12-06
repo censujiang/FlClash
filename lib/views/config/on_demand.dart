@@ -298,7 +298,19 @@ class _OnDemandViewState extends ConsumerState<OnDemandView>
     return generateSection(
       title: appLocalizations.prerequisites,
       items: [
-        if (_isAndroid) _buildBatteryOptimizationItem(),
+        if (_isAndroid) ...[
+          _buildBatteryOptimizationItem(),
+          ConfigToggleItem(
+            title: (l) => l.onDemandKeepAlive,
+            subtitle: (l) => l.onDemandKeepAliveDesc,
+            selector: appSettingProvider.select(
+              (state) => state.onDemandKeepAlive,
+            ),
+            onChanged: (ref, value) => ref
+                .read(appSettingProvider.notifier)
+                .update((state) => state.copyWith(onDemandKeepAlive: value)),
+          ),
+        ],
         if (_needsLocationPermission) _buildLocationPermissionItem(),
       ],
       footer: _needsLocationPermission
